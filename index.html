@@ -1,149 +1,319 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Mundo Meu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fffdf7;
-      --surface: #ffffff;
-      --ink: #2b2623;
-      --muted: #6e645d;
-      --accent: #f3d5dc;
-      --accent-2: #f9ebc7;
-      --border: #ece4da;
+      /* === PALETA ROSA & AMARELO (ativa agora) === */
+      --top-bar: #d45d79;       /* Faixa fininha bem no topo */
+      --hero-bg: #e87a90;       /* Banner grandão do topo */
+      --yellow: #ffd95a;        /* Amarelo dos botões e detalhes */
+      --yellow-hover: #ffc928;
+      --bg-cream: #fbf7ee;      /* Fundo creminho da página */
+      --ink: #3a2328;           /* Cor dos textos principais */
+      --muted: #6e5258;         /* Cor dos textos secundários */
+      --card-white: #ffffff;
+      --frame-1: #e87a90;       /* Moldura do cartão 1 */
+      --frame-2: #f4b942;       /* Moldura do cartão 2 */
+      --frame-3: #d45d79;       /* Moldura do cartão 3 */
+      --frame-4: #ff8e72;       /* Moldura do cartão 4 */
+
+      /* === DICA: PARA TESTAR AMARELO & VERMELHINHO ===
+         É só trocar --top-bar por #b3262e, --hero-bg por #d93f47
+         e --ink por #3b1c1e ! */
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: linear-gradient(180deg, var(--accent-2) 0%, var(--bg) 260px);
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
-    header {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 48px 20px 24px;
+    /* Barra de navegação bem no topo */
+    .topbar {
+      background-color: var(--top-bar);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .topbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .topbar a:hover {
+      color: var(--yellow);
+    }
+
+    .topbar .btn-nav {
+      background-color: var(--yellow);
+      color: var(--ink);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .topbar .btn-nav:hover {
+      background-color: var(--yellow-hover);
+      color: var(--ink);
+    }
+
+    /* Banner principal (estilo Namorada Criativa) */
+    .hero {
+      background-color: var(--hero-bg);
+      padding: 54px 20px 64px;
       text-align: center;
     }
 
-    .badge {
+    .hero-badge {
       display: inline-block;
-      background: var(--accent);
-      padding: 6px 14px;
-      border-radius: 999px;
+      background-color: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
       font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
       margin-bottom: 12px;
     }
 
-    h1 {
+    .hero h1 {
       margin: 0;
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 10px auto 26px;
+      max-width: 560px;
+      color: #fff6f8;
+      font-size: 1.08rem;
       font-weight: 600;
     }
 
-    .subtitle {
-      margin: 10px auto 0;
-      max-width: 580px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-    }
-
-    main {
-      max-width: 860px;
+    /* Barra de busca em pílula */
+    .search-box {
+      max-width: 520px;
       margin: 0 auto;
-      padding: 16px 20px 64px;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 6px 6px 6px 20px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .search-box button {
+      border: none;
+      background-color: var(--yellow);
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background-color: var(--yellow-hover);
+    }
+
+    /* Conteúdo principal */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 46px 20px 64px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: var(--ink);
+    }
+
+    .pill-link {
+      background-color: var(--hero-bg);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+
+    /* Grade de cartões com moldura colorida */
+    .cards-grid {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
     }
 
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+    .card {
+      background-color: var(--card-white);
+      border-radius: 16px;
+      padding: 20px;
+      border: 6px solid var(--frame-1);
+      position: relative;
+      box-shadow: 0 6px 16px rgba(58, 35, 40, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    h2 {
-      margin: 0 0 8px;
-      font-size: 1.4rem;
+    .card:nth-child(2) { border-color: var(--frame-2); }
+    .card:nth-child(3) { border-color: var(--frame-3); }
+    .card:nth-child(4) { border-color: var(--frame-4); }
+
+    .tag-new {
+      position: absolute;
+      top: -14px;
+      left: 14px;
+      background-color: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    p {
-      margin: 0;
+    .card h3 {
+      margin: 8px 0 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+
+    .card p {
+      margin: 0 0 14px;
       color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card a {
+      align-self: flex-start;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--top-bar);
     }
 
     footer {
       text-align: center;
-      padding: 24px 20px 40px;
+      padding: 26px 20px 40px;
       color: var(--muted);
       font-size: 0.9rem;
+      border-top: 2px dashed rgba(212, 93, 121, 0.25);
     }
   </style>
 </head>
 <body>
-  <header>
-    <span class="badge">Pausa no Capítulo</span>
+
+  <!-- Menu do topo -->
+  <nav class="topbar">
+    <a href="#">Home</a>
+    <a href="#livros">Livros &amp; Resenhas</a>
+    <a href="#estudos">Estudos</a>
+    <a href="#catequese">Catequese</a>
+    <a href="#vida" class="btn-nav">Vida Real</a>
+  </nav>
+
+  <!-- Banner principal -->
+  <header class="hero">
+    <span class="hero-badge">Pausa no Capítulo</span>
     <h1>My Mundo Meu</h1>
-    <p class="subtitle">
-      Livros, resenhas, estudos, catequese e as pequenas coisas da vida num só lugar.
-    </p>
-    <nav>
-      <a href="#livros">Livros &amp; Resenhas</a>
-      <a href="#estudos">Estudos</a>
-      <a href="#catequese">Catequese</a>
-      <a href="#vida">Vida Real</a>
-    </nav>
+    <p>Livros, resenhas, estudos, catequese e as pequenas coisas da vida num só lugar.</p>
+    <form class="search-box" onsubmit="return false;">
+      <input type="text" placeholder="Procure um livro, resenha ou anotação..." />
+      <button type="submit">🔍 BUSCAR</button>
+    </form>
   </header>
 
+  <!-- Seção de cartões -->
   <main>
-    <section id="livros">
-      <h2>Livros &amp; Resenhas</h2>
-      <p>Espaço para leituras marcantes, citações sublinhadas e impressões sinceras após virar a última página.</p>
-    </section>
+    <div class="section-header">
+      <h2>Cantinhos do meu mundo</h2>
+      <a href="#livros" class="pill-link">Ver novidades →</a>
+    </div>
 
-    <section id="estudos">
-      <h2>Estudos</h2>
-      <p>Resumos, cadernos de margem, descobertas do dia a dia e processos de aprendizagem.</p>
-    </section>
+    <div class="cards-grid">
+      <article class="card" id="livros">
+        <span class="tag-new">Novo</span>
+        <div>
+          <h3>Livros &amp; Resenhas</h3>
+          <p>Leituras marcantes, citações sublinhadas e impressões sinceras após virar a última página.</p>
+        </div>
+        <a href="#">Ler resenhas →</a>
+      </article>
 
-    <section id="catequese">
-      <h2>Catequese</h2>
-      <p>Encontros, partilhas, materiais de apoio e reflexões de fé.</p>
-    </section>
+      <article class="card" id="estudos">
+        <div>
+          <h3>Estudos</h3>
+          <p>Resumos, cadernos de margem, descobertas do dia a dia e processos de aprendizagem.</p>
+        </div>
+        <a href="#">Ver anotações →</a>
+      </article>
 
-    <section id="vida">
-      <h2>Vida Real</h2>
-      <p>Crónicas curtas, rotinas, memórias e aquilo que só faz sentido anotar com calma.</p>
-    </section>
+      <article class="card" id="catequese">
+        <div>
+          <h3>Catequese</h3>
+          <p>Encontros, partilhas, materiais de apoio e reflexões de fé.</p>
+        </div>
+        <a href="#">Abrir partilhas →</a>
+      </article>
+
+      <article class="card" id="vida">
+        <div>
+          <h3>Vida Real</h3>
+          <p>Crônicas curtas, rotinas, memórias e aquilo que só faz sentido anotar com calma.</p>
+        </div>
+        <a href="#">Ler textos →</a>
+      </article>
+    </div>
   </main>
 
   <footer>
-    Feito com carinho em <strong>My Mundo Meu</strong>.
+    Feito com carinho em <strong>My Mundo Meu</strong> 💛
   </footer>
+
 </body>
 </html>
