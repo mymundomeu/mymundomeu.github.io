@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --top-bar: #d45d79;       /* Faixa do topo em rosa */
-      --hero-bg: #fce694;       /* Amarelinho clarinho atrás do título (mais forte que o fundo de baixo) */
-      --yellow: #e5a920;        /* Amarelo mais escuro para detalhes e destaques */
+      --top-bar: #d45d79;       /* Faixa do topo em rosa mais escuro */
+      --hero-bg: #e87a90;       /* Fundo rosa atrás do título */
+      --yellow: #e5a920;        /* Amarelo para detalhes e destaques */
       --yellow-hover: #cf9212;
       --bg-cream: #fbf7ee;      /* Fundo creminho de baixo */
       --ink: #3a2328;           /* Texto principal */
       --muted: #6e5258;         /* Texto secundário */
       --card-white: #ffffff;
       --frame-1: #e87a90;       /* Moldura 1: rosa */
-      --frame-2: #e5a920;       /* Moldura 2: amarelo mais escuro */
-      --frame-3: #d45d79;       /* Moldura 3: rosa */
+      --frame-2: #e5a920;       /* Moldura 2: amarelo */
+      --frame-3: #d45d79;       /* Moldura 3: rosa escuro */
       --frame-4: #f29b7e;       /* Moldura 4: rosa/coral */
     }
 
@@ -76,8 +76,8 @@
 
     .hero-badge {
       display: inline-block;
-      background-color: var(--top-bar);
-      color: #ffffff;
+      background-color: var(--yellow);
+      color: var(--ink);
       font-weight: 700;
       font-size: 0.85rem;
       padding: 5px 14px;
@@ -90,14 +90,14 @@
       font-family: 'Fredoka', sans-serif;
       font-size: clamp(2.6rem, 6vw, 4.2rem);
       font-weight: 700;
-      color: var(--ink);
+      color: #ffffff;
       letter-spacing: -0.02em;
     }
 
     .hero p {
       margin: 10px auto 26px;
       max-width: 560px;
-      color: var(--muted);
+      color: #ffffff;
       font-size: 1.08rem;
       font-weight: 600;
     }
@@ -134,173 +134,3 @@
       border-radius: 999px;
       cursor: pointer;
     }
-
-    .search-box button:hover {
-      background-color: var(--yellow-hover);
-    }
-
-    main {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 46px 20px 64px;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .section-header h2 {
-      margin: 0;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 2rem;
-      color: var(--ink);
-    }
-
-    .pill-link {
-      background-color: var(--top-bar);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 10px 20px;
-      border-radius: 999px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background-color: var(--card-white);
-      border-radius: 16px;
-      padding: 20px;
-      border: 6px solid var(--frame-1);
-      position: relative;
-      box-shadow: 0 6px 16px rgba(58, 35, 40, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card:nth-child(2) { border-color: var(--frame-2); }
-    .card:nth-child(3) { border-color: var(--frame-3); }
-    .card:nth-child(4) { border-color: var(--frame-4); }
-
-    .tag-new {
-      position: absolute;
-      top: -14px;
-      left: 14px;
-      background-color: var(--yellow);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .card h3 {
-      margin: 8px 0 8px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
-      color: var(--ink);
-    }
-
-    .card p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .card a {
-      align-self: flex-start;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--top-bar);
-    }
-
-    footer {
-      text-align: center;
-      padding: 26px 20px 40px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 2px dashed rgba(212, 93, 121, 0.25);
-    }
-  </style>
-</head>
-<body>
-
-  <nav class="topbar">
-    <a href="#">Home</a>
-    <a href="#livros">Livros &amp; Resenhas</a>
-    <a href="#estudos">Estudos</a>
-    <a href="#catequese">Catequese</a>
-    <a href="#vida" class="btn-nav">Vida Real</a>
-  </nav>
-
-  <header class="hero">
-    <span class="hero-badge">Pausa no Capítulo</span>
-    <h1>My Mundo Meu</h1>
-    <p>Livros, resenhas, estudos, catequese e as pequenas coisas da vida num só lugar.</p>
-    <form class="search-box" onsubmit="return false;">
-      <input type="text" placeholder="Procure um livro, resenha ou anotação..." />
-      <button type="submit">🔍 BUSCAR</button>
-    </form>
-  </header>
-
-  <main>
-    <div class="section-header">
-      <h2>Cantinhos do meu mundo</h2>
-      <a href="#livros" class="pill-link">Ver novidades →</a>
-    </div>
-
-    <div class="cards-grid">
-      <article class="card" id="livros">
-        <span class="tag-new">Novo</span>
-        <div>
-          <h3>Livros &amp; Resenhas</h3>
-          <p>Leituras marcantes, citações sublinhadas e impressões sinceras após virar a última página.</p>
-        </div>
-        <a href="#">Ler resenhas →</a>
-      </article>
-
-      <article class="card" id="estudos">
-        <div>
-          <h3>Estudos</h3>
-          <p>Resumos, cadernos de margem, descobertas do dia a dia e processos de aprendizagem.</p>
-        </div>
-        <a href="#">Ver anotações →</a>
-      </article>
-
-      <article class="card" id="catequese">
-        <div>
-          <h3>Catequese</h3>
-          <p>Encontros, partilhas, materiais de apoio e reflexões de fé.</p>
-        </div>
-        <a href="#">Abrir partilhas →</a>
-      </article>
-
-      <article class="card" id="vida">
-        <div>
-          <h3>Vida Real</h3>
-          <p>Crônicas curtas, rotinas, memórias e aquilo que só faz sentido anotar com calma.</p>
-        </div>
-        <a href="#">Ler textos →</a>
-      </article>
-    </div>
-  </main>
-
-  <footer>
-    Feito com carinho em <strong>My Mundo Meu</strong> 💛
-  </footer>
-
-</body>
-</html>
