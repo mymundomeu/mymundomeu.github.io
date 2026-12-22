@@ -9,23 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* === PALETA ROSA & AMARELO (ativa agora) === */
-      --top-bar: #d45d79;       /* Faixa fininha bem no topo */
-      --hero-bg: #e87a90;       /* Banner grandão do topo */
-      --yellow: #ffd95a;        /* Amarelo dos botões e detalhes */
-      --yellow-hover: #ffc928;
-      --bg-cream: #fbf7ee;      /* Fundo creminho da página */
-      --ink: #3a2328;           /* Cor dos textos principais */
-      --muted: #6e5258;         /* Cor dos textos secundários */
+      --top-bar: #d45d79;       /* Faixa do topo em rosa */
+      --hero-bg: #fce694;       /* Amarelinho clarinho atrás do título (mais forte que o fundo de baixo) */
+      --yellow: #e5a920;        /* Amarelo mais escuro para detalhes e destaques */
+      --yellow-hover: #cf9212;
+      --bg-cream: #fbf7ee;      /* Fundo creminho de baixo */
+      --ink: #3a2328;           /* Texto principal */
+      --muted: #6e5258;         /* Texto secundário */
       --card-white: #ffffff;
-      --frame-1: #e87a90;       /* Moldura do cartão 1 */
-      --frame-2: #f4b942;       /* Moldura do cartão 2 */
-      --frame-3: #d45d79;       /* Moldura do cartão 3 */
-      --frame-4: #ff8e72;       /* Moldura do cartão 4 */
-
-      /* === DICA: PARA TESTAR AMARELO & VERMELHINHO ===
-         É só trocar --top-bar por #b3262e, --hero-bg por #d93f47
-         e --ink por #3b1c1e ! */
+      --frame-1: #e87a90;       /* Moldura 1: rosa */
+      --frame-2: #e5a920;       /* Moldura 2: amarelo mais escuro */
+      --frame-3: #d45d79;       /* Moldura 3: rosa */
+      --frame-4: #f29b7e;       /* Moldura 4: rosa/coral */
     }
 
     * { box-sizing: border-box; }
@@ -38,7 +33,6 @@
       line-height: 1.6;
     }
 
-    /* Barra de navegação bem no topo */
     .topbar {
       background-color: var(--top-bar);
       padding: 12px 20px;
@@ -74,7 +68,6 @@
       color: var(--ink);
     }
 
-    /* Banner principal (estilo Namorada Criativa) */
     .hero {
       background-color: var(--hero-bg);
       padding: 54px 20px 64px;
@@ -83,8 +76,8 @@
 
     .hero-badge {
       display: inline-block;
-      background-color: var(--yellow);
-      color: var(--ink);
+      background-color: var(--top-bar);
+      color: #ffffff;
       font-weight: 700;
       font-size: 0.85rem;
       padding: 5px 14px;
@@ -97,19 +90,18 @@
       font-family: 'Fredoka', sans-serif;
       font-size: clamp(2.6rem, 6vw, 4.2rem);
       font-weight: 700;
-      color: #ffffff;
+      color: var(--ink);
       letter-spacing: -0.02em;
     }
 
     .hero p {
       margin: 10px auto 26px;
       max-width: 560px;
-      color: #fff6f8;
+      color: var(--muted);
       font-size: 1.08rem;
       font-weight: 600;
     }
 
-    /* Barra de busca em pílula */
     .search-box {
       max-width: 520px;
       margin: 0 auto;
@@ -118,7 +110,7 @@
       padding: 6px 6px 6px 20px;
       display: flex;
       align-items: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 20px rgba(58, 35, 40, 0.08);
     }
 
     .search-box input {
@@ -147,7 +139,6 @@
       background-color: var(--yellow-hover);
     }
 
-    /* Conteúdo principal */
     main {
       max-width: 1000px;
       margin: 0 auto;
@@ -171,7 +162,7 @@
     }
 
     .pill-link {
-      background-color: var(--hero-bg);
+      background-color: var(--top-bar);
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
@@ -180,7 +171,6 @@
       border-radius: 999px;
     }
 
-    /* Grade de cartões com moldura colorida */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -248,7 +238,6 @@
 </head>
 <body>
 
-  <!-- Menu do topo -->
   <nav class="topbar">
     <a href="#">Home</a>
     <a href="#livros">Livros &amp; Resenhas</a>
@@ -257,7 +246,6 @@
     <a href="#vida" class="btn-nav">Vida Real</a>
   </nav>
 
-  <!-- Banner principal -->
   <header class="hero">
     <span class="hero-badge">Pausa no Capítulo</span>
     <h1>My Mundo Meu</h1>
@@ -268,7 +256,6 @@
     </form>
   </header>
 
-  <!-- Seção de cartões -->
   <main>
     <div class="section-header">
       <h2>Cantinhos do meu mundo</h2>
