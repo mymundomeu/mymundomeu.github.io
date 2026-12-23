@@ -139,6 +139,35 @@
       background-color: var(--yellow-hover);
     }
 
+    .search-results {
+      max-width: 520px;
+      margin: 14px auto 0;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(58, 35, 40, 0.12);
+      display: none;
+    }
+
+    .search-results p {
+      margin: 6px 0;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .search-results a {
+      color: var(--top-bar);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .search-results a:hover {
+      text-decoration: underline;
+    }
+
     main {
       max-width: 1000px;
       margin: 0 auto;
@@ -241,7 +270,7 @@
   <nav class="topbar">
     <a href="#">Home</a>
     <a href="#livros">Livros &amp; Resenhas</a>
-    <a href="#filmes">Filmes &amp; Séries</a>
+    <a href="#estudos">Filmes &amp; Séries</a>
     <a href="#catequese">Catequese</a>
     <a href="#vida" class="btn-nav">Vida Real</a>
   </nav>
@@ -250,10 +279,11 @@
     <span class="hero-badge">Pausa no Capítulo</span>
     <h1>My Mundo Meu</h1>
     <p>Livros, resenhas, filmes, catequese e as pequenas coisas da vida num só lugar.</p>
-    <form class="search-box" onsubmit="return false;">
-      <input type="text" placeholder="Procure um livro, resenha ou anotação..." />
+    <form class="search-box" id="busca-form">
+      <input id="busca-input" type="text" placeholder="Procure um livro, resenha ou anotação..." />
       <button type="submit">🔍 BUSCAR</button>
     </form>
+    <div class="search-results" id="resultados-busca"></div>
   </header>
 
   <main>
@@ -269,7 +299,7 @@
           <h3>Livros &amp; Resenhas</h3>
           <p>Leituras marcantes, citações e impressões sinceras após virar a última página.</p>
         </div>
-        <a href="livros.html">Ler resenhas -></a>
+        <a href="livros.html">Ler resenhas →</a>
       </article>
 
       <article class="card" id="estudos">
@@ -301,6 +331,65 @@
   <footer>
     Feito com carinho em <strong>My Mundo Meu</strong> 💛
   </footer>
+
+  <script>
+    const catalogoBusca = [
+      { titulo: "Amigas Imperfeitas (2021)", tags: "leila rego nina manu pam romance livros", url: "livros/amigas-imperfeitas.html" },
+      { titulo: "Amigas Imperfeitas (2021 vs. 2026)", tags: "releitura comparativa leila rego livros", url: "livros/amigas-imperfeitas-2026.html" },
+      { titulo: "Antes de Partir", tags: "charlie donlea abby ben joel livros", url: "livros/antes-de-partir.html" },
+      { titulo: "Estante de Livros & Resenhas", tags: "livros resenhas catalogo", url: "livros.html" },
+      { titulo: "Filmes & Séries", tags: "filmes series natal semana natalina", url: "#estudos" },
+      { titulo: "Catequese", tags: "fe encontros partilhas", url: "#catequese" },
+      { titulo: "Vida Real", tags: "rotina memorias reflexoes", url: "#vida" }
+    ];
+
+    const formBusca = document.getElementById("busca-form");
+    const inputBusca = document.getElementById("busca-input");
+    const caixaResultados = document.getElementById("resultados-busca");
+    const cartoesHome = document.querySelectorAll(".cards-grid .card");
+
+    function normalizar(texto) {
+      return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function executarBusca(event) {
+      if (event) event.preventDefault();
+      const termo = normalizar((inputBusca.value || "").trim());
+
+      if (!termo) {
+        caixaResultados.style.display = "none";
+        caixaResultados.innerHTML = "";
+        cartoesHome.forEach((card) => (card.style.display = ""));
+        return;
+      }
+
+      cartoesHome.forEach((card) => {
+        const textoCard = normalizar(card.textContent);
+        const bateComCatalogo = catalogoBusca.some(
+          (item) =>
+            normalizar(item.url).includes(normalizar(card.id || "")) &&
+            (normalizar(item.titulo).includes(termo) || normalizar(item.tags).includes(termo))
+        );
+        card.style.display = textoCard.includes(termo) || bateComCatalogo ? "" : "none";
+      });
+
+      const matches = catalogoBusca.filter(
+        (item) => normalizar(item.titulo).includes(termo) || normalizar(item.tags).includes(termo)
+      );
+
+      if (matches.length === 0) {
+        caixaResultados.innerHTML = "<p>Nada encontrado para esse termo.</p>";
+      } else {
+        caixaResultados.innerHTML = matches
+          .map((item) => `<p><a href="${item.url}">${item.titulo}</a></p>`)
+          .join("");
+      }
+      caixaResultados.style.display = "block";
+    }
+
+    formBusca.addEventListener("submit", executarBusca);
+    inputBusca.addEventListener("input", () => executarBusca(null));
+  </script>
 
 </body>
 </html>
