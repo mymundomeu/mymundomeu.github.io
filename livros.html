@@ -41,7 +41,7 @@
       text-transform: uppercase;
     }
     main {
-      max-width: 920px;
+      max-width: 980px;
       margin: 36px auto 64px;
       padding: 0 20px;
     }
@@ -59,8 +59,13 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
+    }
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
     .card {
       background: var(--card-white);
@@ -122,7 +127,7 @@
         <a href="livros/amigas-imperfeitas.html">Abrir resenha →</a>
       </article>
 
-     <article class="card">
+      <article class="card">
         <div>
           <span class="badge">5/5 • 22/12/2026</span>
           <h2>Amigas Imperfeitas (2021 vs. 2026)</h2>
@@ -130,12 +135,8 @@
         </div>
         <a href="livros/amigas-imperfeitas-2026.html">Abrir resenha →</a>
       </article>
-    </section>
-  </main>
-</body>
-</html>
 
-<article class="card">
+      <article class="card">
         <div>
           <span class="badge">5+ ★ • 23/12/2026</span>
           <h2>Antes de Partir</h2>
@@ -143,3 +144,7 @@
         </div>
         <a href="livros/antes-de-partir.html">Abrir resenha →</a>
       </article>
+    </section>
+  </main>
+</body>
+</html>
